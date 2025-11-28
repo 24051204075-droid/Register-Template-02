@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<style>
+    :root {
+        --bg: #f5f5f5;
+        --card-bg: #fff;
+        --text: #333;
+        --subtext: #555;
+        --border: #d9d9d9;
+    }
+
+    .dark-mode {
+        --bg: #0f0f0f;
+        --card-bg: #1a1a1a;
+        --text: #f1f1f1;
+        --subtext: #c7c7c7;
+        --border: #444;
+    }
+
+    body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        justify-content: center;
+        padding-top: 30px;
+        transition: 0.3s;
+    }
+
+    .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        font-size: 26px;
+        cursor: pointer;
+        color: var(--text);
+        background: var(--card-bg);
+        padding: 10px;
+        border-radius: 50%;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .card {
+        width: 330px;
+        background: var(--card-bg);
+        color: var(--text);
+        padding: 30px 25px;
+        border-radius: 22px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        text-align: center;
+        position: relative;
+        margin-top: 7%;
+        margin-bottom: 20%;
+        transition: 0.3s;
+    }
+
+    .logo {
+        width: 60px;
+        height: 60px;
+        background: #7b3eff;
+        border-radius: 15px;
+        margin: 0 auto 20px auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--subtext);
+        margin-bottom: 25px;
+    }
+
+    .input-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0 12px;
+    }
+
+    .input-box input {
+        width: 100%;
+        border: none;
+        padding: 12px;
+        outline: none;
+        font-size: 14px;
+        background: transparent;
+        color: var(--text);
+    }
+
+    .btn {
+        width: 100%;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 12px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        border: 10px;
+    }
+
+    .btn.blue {
+        background: #3300ff;
+        color: white;
+    }
+
+    .btn.yellow {
+        background: #cdcbeb;
+        color: rgb(38, 26, 63);
+        border-color: #000000;
+    }
+
+    .btn.blue:hover{
+        background-color: #4684ff;
+
+    }
+
+    
+    .btn.yellow:hover{
+        background-color: #1a1a1a;
+        color: #cdcbeb;
+
+    }
+
+
+
+</style>
+
+<body>
+
+<i id="themeToggle" class="theme-toggle ri-moon-line"></i>
+
+<div class="card">
+    <div class="logo">
+        <i class="ri-login-circle-line"></i>
+    </div>
+
+    <h3 class="title">Create Your Account</h3>
+
+    <p class="subtitle">
+        Keep memories from every <br> lifetime in your hands
+    </p>
+
+    <div class="input-box">
+        <i class="ri-user-line"></i>
+        <input type="email" placeholder="Email....." id="email">
+    </div>
+
+    <div class="input-box">
+        <i class="ri-user-line"></i>
+        <input type="text" placeholder="Username......" id="username">
+    </div>
+
+    <div class="input-box">
+        <i class="ri-lock-line"></i>
+        <input id="password" type="password" placeholder="Password....">
+        <i id="togglePassword" class="ri-eye-off-line"></i>
+    </div>
+
+    <button id="submitBtn" class="btn blue">Get Started</button>
+    <a href="loginnn.html"><button class="btn yellow">Sign in</button></a>
+</div>
+
+</body>
+
+<script>
+
+const password = document.getElementById('password');
+const toggle = document.getElementById('togglePassword');
+
+toggle.addEventListener('click', () => {
+    if (password.type === "password") {
+        password.type = "text";
+        toggle.classList.replace("ri-eye-off-line","ri-eye-line");
+    } else {
+        password.type = "password";
+        toggle.classList.replace("ri-eye-line","ri-eye-off-line");
+    }
+});
+
+document.getElementById("submitBtn").addEventListener("click", () => {
+    const email = document.getElementById("email").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value.trim();
+
+    if (!email) return Swal.fire({ icon:"error", title:"Email Kosong!", text:"Silahkan isi email anda" });
+    if (!username) return Swal.fire({ icon:"error", title:"Username Kosong!", text:"Silahkan isi username anda" });
+    if (!pass) return Swal.fire({ icon:"error", title:"Password Kosong!", text:"Silahkan isi password anda" });
+
+    Swal.fire({ icon:"success", title:"Berhasil!", text:"Akun berhasil dibuat!" });
+});
+
+
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(mode) {
+    if (mode === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.classList.replace("ri-moon-line", "ri-sun-line");
+    } else {
+        document.body.classList.remove("dark-mode");
+        themeToggle.classList.replace("ri-sun-line", "ri-moon-line");
+    }
+    localStorage.setItem("theme", mode);
+}
+
+
+setTheme(localStorage.getItem("theme") || "light");
+
+themeToggle.addEventListener("click", () => {
+    const current = document.body.classList.contains("dark-mode") ? "dark" : "light";
+    setTheme(current === "light" ? "dark" : "light");
+});
+</script>
+
+</html>
